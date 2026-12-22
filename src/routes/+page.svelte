@@ -13,6 +13,7 @@
 <DynamicHead
 	title="gleich/ui"
 	description="Shared UI components used across a number of my personal projects."
+	manifest="/site.webmanifest"
 />
 
 <main>

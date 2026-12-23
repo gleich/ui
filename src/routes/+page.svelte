@@ -4,6 +4,7 @@
 	import DynamicHead from '$lib/dynamic-head.svelte';
 	import Error from '$lib/error.svelte';
 	import Image from '$lib/image.svelte';
+	import Link from '$lib/link.svelte';
 	import Logo from '$lib/logo.svelte';
 	import NavLogo from '$lib/nav-logo.svelte';
 	import Scrolling from '$lib/scrolling.svelte';
@@ -11,9 +12,28 @@
 	import TickRail from '$lib/tick-rail.svelte';
 	import Color from './color.svelte';
 
+	// laid out in rows of three
+	const colors = [
+		'--green-foreground',
+		'--green-background',
+		'--green-border',
+		'--yellow-foreground',
+		'--yellow-background',
+		'--yellow-border',
+		'--red-foreground',
+		'--red-background',
+		'--red-border',
+		'--blue-foreground',
+		'--button-background',
+		'--border',
+		'--background',
+		'--actual-background-color',
+		'--section-name-background-color'
+	];
+
 	const sections = [
 		{ id: 'colors', label: 'Colors', description: 'Color variables for light and dark mode' },
-		{ id: 'link', label: '<a/>', description: 'Default link styling' },
+		{ id: 'link', label: '<Link/>', description: 'Link with an arrow when it is external' },
 		{ id: 'button', label: '<button/>', description: 'Default button styling' },
 		{ id: 'error', label: '<Error/>', description: 'Error message' },
 		{ id: 'image', label: '<Image/>', description: 'Image with a blur hash placeholder' },
@@ -48,8 +68,8 @@
 	</div>
 
 	<p class="description">
-		Shared <a href="https://svelte.dev" target="_blank">Svelte</a> components used across a number of
-		my personal projects.
+		Shared <Link href="https://svelte.dev">Svelte</Link> components used across a number of my personal
+		projects.
 	</p>
 
 	<p class="install">
@@ -62,30 +82,16 @@
 
 		<Section id="colors" name="Colors">
 			<div class="colors">
-				<Color variable="--green-foreground" />
-				<Color variable="--green-border" />
-				<Color variable="--green-background" />
-
-				<Color variable="--yellow-foreground" />
-				<Color variable="--yellow-background" />
-				<Color variable="--yellow-border" />
-
-				<Color variable="--red-foreground" />
-				<Color variable="--red-background" />
-				<Color variable="--red-border" />
-
-				<Color variable="--button-background" />
-				<Color variable="--border" />
-				<Color variable="--background" />
-				<Color variable="--actual-background-color" />
-				<Color variable="--section-name-background-color" />
-
-				<Color variable="--blue-foreground" />
+				{#each colors as variable (variable)}
+					<Color {variable} />
+				{/each}
 			</div>
 		</Section>
 
-		<Section id="link" name="<a/>">
-			<a href="https://mattglei.ch" target="_blank">mattglei.ch</a>
+		<Section id="link" name="<Link/>">
+			<p>External links open in a new tab and have an arrow that moves on hover.</p>
+			<p>External: <Link href="https://mattglei.ch">mattglei.ch</Link></p>
+			<p>Internal: <Link href="#colors">Colors</Link></p>
 		</Section>
 
 		<Section id="button" name="<button/>">
@@ -197,9 +203,9 @@
 	}
 
 	.colors {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px 12px;
 	}
 
 	.button-demo {

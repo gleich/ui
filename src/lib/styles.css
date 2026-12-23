@@ -32,7 +32,13 @@
 	--background: rgb(41, 43, 45);
 	--static-opacity: 0.03;
 	--border: rgb(67, 67, 67);
-	--section-name-background-color: #343537;
+	--section-name-background-color: #3f4043;
+	--section-name-gradient: linear-gradient(
+		to bottom,
+		rgba(255, 255, 255, 0.06),
+		rgba(0, 0, 0, 0.14)
+	);
+	--section-name-highlight: rgba(255, 255, 255, 0.13);
 
 	--green-foreground: rgb(0 217 107);
 	--green-background: rgb(37 54 48);
@@ -74,9 +80,11 @@
 		--actual-background: #f4f4f4;
 		--background: #f4f4f4;
 		--actual-background-color: #f4f4f4;
-		--static-opacity: 0.035;
+		--static-opacity: 0.065;
 		--border: rgb(186, 186, 186);
 		--section-name-background-color: #eaeaea;
+		--section-name-gradient: var(--surface-gradient);
+		--section-name-highlight: var(--surface-highlight);
 
 		--green-foreground: rgb(15, 70, 17);
 		--green-background: rgb(179, 228, 183);

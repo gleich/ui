@@ -2,22 +2,29 @@
 	const { variable }: { variable: string } = $props();
 </script>
 
-<div class="container">
-	<div class="demo" style={`background-color: var(${variable})`}></div>
+<div>
+	<div class="swatch" style:background-color="var({variable})"></div>
 	<p>{variable}</p>
 </div>
 
 <style>
-	.container {
-		display: flex;
-		align-items: center;
-		gap: 10px;
+	.swatch {
+		height: 48px;
+		border: 1px solid var(--button-border);
+		border-radius: 8px;
 	}
 
-	.demo {
-		width: 20px;
-		height: 20px;
-		border-radius: 5px;
-		border: 1px solid var(--border);
+	p {
+		margin-top: 6px;
+		color: color-mix(in srgb, var(--foreground) 75%, var(--background));
+		font-family: 'IBM Plex Mono', monospace;
+		font-size: 13px;
+		line-height: 1.3;
+	}
+
+	@media (max-width: 500px) {
+		p {
+			font-size: 11px;
+		}
 	}
 </style>

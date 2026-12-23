@@ -29,7 +29,7 @@
 		align-self: flex-start;
 		font-size: 22px;
 		background-color: var(--section-name-background-color);
-		background-image: var(--surface-gradient);
+		background-image: var(--section-name-gradient);
 		border: 1px solid var(--border);
 		border-top: 0;
 		border-left: 0;
@@ -37,7 +37,7 @@
 		border-bottom-right-radius: var(--border-radius);
 		box-shadow:
 			0px 1px 2px var(--box-shadow-color),
-			inset 0px 1px 0px var(--surface-highlight);
+			inset 0px 1px 0px var(--section-name-highlight);
 	}
 
 	.children {

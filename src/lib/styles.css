@@ -4,19 +4,25 @@
 	--box-shadow-color: rgb(21, 21, 21);
 	--box-shadow: 0px 3px 10px var(--box-shadow-color);
 	/* subtle plastic top-highlight for large surfaces (softer than the button's) */
-	--card-highlight: rgba(255, 255, 255, 0.05);
+	--surface-highlight: rgba(255, 255, 255, 0.06);
+	--surface-shadow:
+		var(--box-shadow), 0px 1px 2px var(--box-shadow-color),
+		inset 0px 1px 0px var(--surface-highlight), inset 0px -1px 2px var(--button-inner-shadow);
+	--surface-gradient: linear-gradient(to bottom, rgba(255, 255, 255, 0.025), rgba(0, 0, 0, 0.04));
+	/* cards are pressed into the page: shaded inside the top edge, lit under the bottom one */
 	--card-shadow:
-		var(--box-shadow), inset 0px 1px 0px var(--card-highlight),
-		inset 0px -1px 2px var(--button-inner-shadow);
+		inset 0px 2px 6px rgba(0, 0, 0, 0.32), inset 0px 1px 2px rgba(0, 0, 0, 0.25),
+		0px 1px 0px rgba(255, 255, 255, 0.06);
 
 	--button-background: rgb(53, 53, 53);
 	--button-foreground: #fff;
 	--button-background-hover: rgb(51, 51, 53);
 
-	--button-gradient-top: rgb(68, 68, 70);
-	--button-gradient-bottom: rgb(46, 46, 48);
+	--button-gradient-top: rgb(61, 61, 63);
+	--button-gradient-bottom: rgb(50, 50, 52);
 	--button-border: rgb(74, 74, 76);
-	--button-highlight: rgba(255, 255, 255, 0.14);
+	--button-highlight: rgba(255, 255, 255, 0.07);
+	--button-lowlight: rgba(0, 0, 0, 0.12);
 	--button-inner-shadow: rgba(0, 0, 0, 0.4);
 
 	--foreground: white;
@@ -52,12 +58,17 @@
 		--button-foreground: black;
 		--button-background-hover: rgb(237, 237, 237);
 
-		--button-gradient-top: rgb(253, 253, 253);
-		--button-gradient-bottom: rgb(226, 226, 229);
+		--button-gradient-top: rgb(250, 250, 250);
+		--button-gradient-bottom: rgb(236, 236, 238);
 		--button-border: rgb(198, 198, 202);
 		--button-highlight: rgba(255, 255, 255, 0.9);
+		--button-lowlight: rgba(0, 0, 0, 0.03);
 		--button-inner-shadow: rgba(0, 0, 0, 0.1);
-		--card-highlight: rgba(255, 255, 255, 0.55);
+		--surface-highlight: rgba(255, 255, 255, 0.9);
+		--surface-gradient: linear-gradient(to bottom, rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0.015));
+		--card-shadow:
+			inset 0px 2px 6px rgba(0, 0, 0, 0.1), inset 0px 1px 2px rgba(0, 0, 0, 0.08),
+			0px 1px 0px rgba(255, 255, 255, 1);
 
 		--foreground: rgb(0, 0, 0);
 		--actual-background: #f4f4f4;
@@ -237,8 +248,10 @@ h4 {
 }
 
 button {
-	background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
-	color: color-mix(in srgb, var(--button-foreground) 82%, transparent);
+	/* the gradient fades into background-color so that hovering can transition it to a flat color */
+	background-color: var(--button-gradient-bottom);
+	background-image: linear-gradient(to bottom, var(--button-gradient-top), transparent);
+	color: color-mix(in srgb, var(--button-foreground) 88%, transparent);
 	border: none;
 	font-family: inherit;
 	font-size: inherit;
@@ -246,7 +259,9 @@ button {
 	line-height: 1;
 	border-radius: var(--border-radius);
 	box-shadow:
-		inset 0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent),
+		inset 0 0 0 1px var(--button-border),
+		inset 0 2px 0 var(--button-highlight),
+		inset 0 -2px 1px var(--button-lowlight),
 		0 1px 2px rgba(0, 0, 0, 0.15);
 	transition:
 		color 0.15s var(--ease),
@@ -257,18 +272,17 @@ button {
 
 button:hover {
 	cursor: pointer;
-	background-color: color-mix(in srgb, var(--foreground) 9%, transparent);
+	background-color: var(--button-gradient-top);
 	color: var(--button-foreground);
-	box-shadow:
-		inset 0 0 0 1px color-mix(in srgb, var(--foreground) 13%, transparent),
-		0 3px 8px rgba(0, 0, 0, 0.22);
 }
 
 button:active {
 	transform: translateY(1px);
+	background-color: var(--button-gradient-bottom);
+	background-image: none;
 	box-shadow:
-		inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent),
-		0 1px 1px rgba(0, 0, 0, 0.2);
+		inset 0 0 0 1px var(--button-border),
+		inset 0 2px 4px var(--button-inner-shadow);
 }
 
 ol,

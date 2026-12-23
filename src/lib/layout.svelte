@@ -27,7 +27,7 @@
 		justify-content: center;
 		flex-direction: column;
 		min-height: 100vh;
-		overflow: clip;
+		overflow: hidden;
 	}
 
 	.main {

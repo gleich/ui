@@ -151,9 +151,9 @@
 
 		<Section id="tick-rail" name="<TickRail/>">
 			<p>
-				Table of contents that sticks to the right side of its nearest positioned ancestor. The
-				current tick follows the scroll, and hovering a tick previews its section. Hidden on
-				viewports under 1140px wide.
+				Table of contents beside the right edge of its nearest positioned ancestor, centered
+				vertically on the screen. The current tick follows the scroll, and hovering a tick previews
+				its section. Hidden on viewports under 1140px wide.
 			</p>
 		</Section>
 	</div>

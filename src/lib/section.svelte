@@ -29,12 +29,15 @@
 		align-self: flex-start;
 		font-size: 22px;
 		background-color: var(--section-name-background-color);
+		background-image: var(--surface-gradient);
 		border: 1px solid var(--border);
 		border-top: 0;
 		border-left: 0;
 		padding: 2px 15px 3px;
 		border-bottom-right-radius: var(--border-radius);
-		box-shadow: inset 0px 0px 6px var(--box-shadow-color);
+		box-shadow:
+			0px 1px 2px var(--box-shadow-color),
+			inset 0px 1px 0px var(--surface-highlight);
 	}
 
 	.children {
@@ -59,7 +62,6 @@
 		h2 {
 			padding-left: 8px;
 			padding-right: 8px;
-			box-shadow: inset 0px 0px 4px var(--box-shadow-color);
 		}
 	}
 </style>

@@ -13,8 +13,9 @@
 		width: var(--width);
 		height: var(--height);
 		border: 1px solid var(--border);
-		box-shadow: inset 0px 0px 4px var(--box-shadow-color);
+		box-shadow: var(--surface-shadow);
 		background-color: var(--background);
+		background-image: var(--surface-gradient);
 		border-radius: var(--border-radius);
 		padding: 3px;
 	}

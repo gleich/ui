@@ -33,7 +33,6 @@
 
 	const center = $derived(pointerRow ?? focusedRow);
 	const previewItem = $derived(items[preview]);
-	const currentItem = $derived(items[current]);
 
 	let cardTimer: ReturnType<typeof setTimeout> | undefined;
 	let settleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -215,26 +214,13 @@
 						onkeydown={(event) => handleTickKeydown(event, index)}
 					>
 						<span class="line" style:transform="scaleX({tickScale(index)})"></span>
+						<span class="label">{item.label}</span>
 					</a>
 					{#if item.description}
 						<span id="{uid}-{index}" hidden>{item.description}</span>
 					{/if}
 				{/each}
 			</div>
-
-			{#if currentItem}
-				{#key current}
-					<span
-						class="current"
-						class:hidden={open || center !== null}
-						style:--row={current}
-						aria-hidden="true"
-						transition:fade={{ duration: FADE_DURATION }}
-					>
-						{currentItem.label}
-					</span>
-				{/key}
-			{/if}
 
 			{#if open && previewItem}
 				<a
@@ -261,20 +247,20 @@
 {/if}
 
 <style>
-	/* sits beside its nearest positioned ancestor and spans its height so that nav can stick */
+	/* sits beside its nearest positioned ancestor, nav inherits the horizontal position from it */
 	.rail {
 		position: absolute;
 		top: 0;
-		bottom: 0;
 		left: calc(100% + 8px);
 		z-index: 10;
-		width: 48px;
 	}
 
 	nav {
 		--row-height: min(24px, calc((100vh - 64px) / var(--count)));
-		position: sticky;
-		top: 20px;
+		position: fixed;
+		top: 50%;
+		min-width: 48px;
+		transform: translateY(-50%);
 	}
 
 	.tick {
@@ -282,7 +268,9 @@
 		align-items: center;
 		height: var(--row-height);
 		padding-left: 12px;
-		color: color-mix(in srgb, var(--foreground) 50%, var(--actual-background-color));
+		color: color-mix(in srgb, var(--foreground) 28%, var(--actual-background-color));
+		text-decoration: none;
+		transition: color 0.16s var(--ease);
 	}
 
 	.tick[aria-current] {
@@ -299,6 +287,7 @@
 	}
 
 	.line {
+		flex-shrink: 0;
 		width: 24px;
 		height: 2px;
 		border-radius: 1px;
@@ -307,26 +296,16 @@
 		transition: transform 0.16s var(--ease);
 	}
 
-	.current {
-		position: absolute;
-		top: 0;
-		left: 36px;
+	.label {
 		/* stay within the space beside the content from Layout */
-		max-width: calc((100vw - 1000px) / 2 - 52px);
+		max-width: calc((100vw - 1000px) / 2 - 56px);
+		margin-left: 4px;
 		overflow: hidden;
-		color: var(--green-foreground);
 		font-size: 13px;
 		font-weight: 600;
 		line-height: 1.4;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		pointer-events: none;
-		transform: translateY(calc((var(--row) + 0.5) * var(--row-height) - 50%));
-		transition: opacity 0.05s var(--ease);
-	}
-
-	.current.hidden {
-		opacity: 0;
 	}
 
 	.card {
@@ -338,8 +317,9 @@
 		padding: 8px 12px;
 		border: 1px solid var(--button-border);
 		border-radius: var(--border-radius);
-		box-shadow: var(--card-shadow);
+		box-shadow: var(--surface-shadow);
 		background-color: var(--background);
+		background-image: var(--surface-gradient);
 		color: var(--foreground);
 		text-decoration: none;
 		transform: translateY(calc((var(--row) + 0.5) * var(--row-height) - 50%));
@@ -375,9 +355,9 @@
 		}
 	}
 
-	/* below this width there isn't enough room beside the content for the section name */
+	/* below this width there isn't enough room beside the content for the section names */
 	@media (max-width: 1299px) {
-		.current {
+		.label {
 			display: none;
 		}
 	}

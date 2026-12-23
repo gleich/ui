@@ -11,7 +11,9 @@
 	import Scrolling from '$lib/scrolling.svelte';
 	import Section from '$lib/section.svelte';
 	import TickRail from '$lib/tick-rail.svelte';
+	import Code from './code.svelte';
 	import Color from './color.svelte';
+	import CopyButton from './copy-button.svelte';
 
 	// laid out in rows of three
 	const colors = [
@@ -39,6 +41,7 @@
 		{ id: 'error', label: '<Error/>', description: 'Error message' },
 		{ id: 'image', label: '<Image/>', description: 'Image with a blur hash placeholder' },
 		{ id: 'layout', label: '<Layout/>', description: 'Centered page content with a max width' },
+		{ id: 'dynamic-head', label: '<DynamicHead/>', description: 'Metadata for the page head' },
 		{ id: 'scrolling', label: '<Scrolling/>', description: 'Text that scrolls when it overflows' },
 		{ id: 'card', label: '<Card/>', description: 'Bordered container' },
 		{
@@ -58,15 +61,6 @@
 	];
 
 	const installCommand = 'npm install -D @gleich/ui';
-	let copied = $state(false);
-	let copiedTimeout = 0;
-
-	async function copyInstallCommand() {
-		await navigator.clipboard.writeText(installCommand);
-		copied = true;
-		clearTimeout(copiedTimeout);
-		copiedTimeout = window.setTimeout(() => (copied = false), 1000);
-	}
 </script>
 
 <DynamicHead
@@ -107,29 +101,7 @@
 		Installed with
 		<span class="install-cmd">
 			{installCommand}
-			<button
-				class="copy"
-				class:copied
-				onclick={copyInstallCommand}
-				aria-label={copied ? 'Copied' : 'Copy install command'}
-			>
-				<svg
-					viewBox="0 0 24 24"
-					fill="none"
-					stroke="currentColor"
-					stroke-width="2"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					aria-hidden="true"
-				>
-					{#if copied}
-						<path d="M20 6 9 17l-5-5" />
-					{:else}
-						<rect x="9" y="9" width="12" height="12" rx="2" />
-						<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-					{/if}
-				</svg>
-			</button>
+			<CopyButton text={installCommand} label="Copy install command" />
 		</span>
 	</p>
 
@@ -148,14 +120,17 @@
 			<p>External links open in a new tab and have an arrow that moves on hover.</p>
 			<p>External: <Link href="https://mattglei.ch">mattglei.ch</Link></p>
 			<p>Internal: <Link href="#colors">Colors</Link></p>
+			<Code name="link" />
 		</Section>
 
 		<Section id="button" name="<button/>">
 			<button class="button-demo">Demo</button>
+			<Code name="button" />
 		</Section>
 
 		<Section id="error" name="<Error/>">
 			<Error msg="Error demo" />
+			<Code name="error" />
 		</Section>
 
 		<Section id="image" name="<Image/>">
@@ -169,6 +144,7 @@
 				height={630}
 				alt="Opengraph demo image"
 			/>
+			<Code name="image" />
 		</Section>
 
 		<Section id="layout" name="<Layout/>">
@@ -176,18 +152,29 @@
 				Aligns the content to the middle, makes the width max out at 1040px, and adds padding in all
 				directions.
 			</p>
+			<Code name="layout" />
+		</Section>
+
+		<Section id="dynamic-head" name="<DynamicHead/>">
+			<p>
+				Sets the title, description, icons, theme color, and opengraph tags of a page. It has
+				nothing to show on the page itself.
+			</p>
+			<Code name="dynamic-head" />
 		</Section>
 
 		<Section id="scrolling" name="<Scrolling/>">
 			<div class="scrolling-demo">
 				<Scrolling>This text scrolls when the text element overflows</Scrolling>
 			</div>
+			<Code name="scrolling" />
 		</Section>
 
 		<Section id="card" name="<Card/>">
 			<Card>
 				<p>Card</p>
 			</Card>
+			<Code name="card" />
 		</Section>
 
 		<Section id="carousel" name="<Carousel/>">
@@ -202,6 +189,7 @@
 					</Card>
 				{/each}
 			</Carousel>
+			<Code name="carousel" />
 		</Section>
 
 		<Section id="section" name="<Section/>">
@@ -209,20 +197,24 @@
 			<Section id="section-demo" name="Demo">
 				<p>Section content</p>
 			</Section>
+			<Code name="section" />
 		</Section>
 
 		<Section id="copyright" name="<Copyright/>">
 			<Copyright repo="gleich/ui" />
+			<Code name="copyright" />
 		</Section>
 
 		<Section id="logo" name="<Logo/>">
 			<div class="logo-demo">
 				<Logo />
 			</div>
+			<Code name="logo" />
 		</Section>
 
 		<Section id="nav-logo" name="<NavLogo/>">
 			<NavLogo />
+			<Code name="nav-logo" />
 		</Section>
 
 		<Section id="tick-rail" name="<TickRail/>">
@@ -231,6 +223,7 @@
 				vertically on the screen. The current tick follows the scroll, and hovering a tick previews
 				its section. Hidden on viewports under 1140px wide.
 			</p>
+			<Code name="tick-rail" />
 		</Section>
 	</div>
 </main>
@@ -247,55 +240,14 @@
 	.install-cmd {
 		display: inline-flex;
 		align-items: center;
-		gap: 4px;
+		gap: 8px;
 		background-color: var(--green-background);
 		color: var(--green-foreground);
-		padding: 0px 2px 0px 6px;
+		padding: 4px 4px 4px 8px;
 		border: 1px solid var(--green-border);
 		border-radius: 6px;
 		font-family: 'IBM Plex Mono';
 		font-size: 15px;
-	}
-
-	.copy {
-		display: flex;
-		padding: 4px;
-		background: none;
-		box-shadow: none;
-		color: inherit;
-		border-radius: 4px;
-		transition-duration: 0.1s;
-	}
-
-	.copy:hover {
-		background-color: var(--green-border);
-	}
-
-	.copy:active {
-		transform: scale(0.8);
-	}
-
-	.copy.copied {
-		background-color: var(--green-foreground);
-		color: var(--green-background);
-	}
-
-	.copy svg {
-		width: 14px;
-		height: 14px;
-	}
-
-	.copied svg {
-		animation: pop 0.2s var(--ease);
-	}
-
-	@keyframes pop {
-		0% {
-			transform: scale(0.3);
-		}
-		50% {
-			transform: scale(1.35);
-		}
 	}
 
 	.sections {

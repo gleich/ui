@@ -28,11 +28,12 @@ There are no tests. CI only runs `lint` and `build`, so run `check` locally to c
 
 ## Adding or changing a component
 
-A new component touches three places:
+A new component touches four places:
 
 1. `src/lib/<kebab-case-name>.svelte`
 2. `src/lib/index.ts`, which exports it along with any public types (types live in the component's `<script module>` block)
-3. `src/routes/+page.svelte`, which needs both an entry in the `sections` array (drives the `TickRail`) and a matching `<Section id="...">` demo
+3. `src/routes/+page.svelte`, which needs both an entry in the `sections` array (drives the `TickRail`) and a matching `<Section id="...">` demo ending in `<Code name="..." />`
+4. `src/snippets/<kebab-case-name>.svelte`, the code shown by `<Code>`. Keep it in step with the demo. The `snippets` plugin in `vite.config.ts` highlights it at build time, so shiki stays a dev dependency.
 
 New color variables are also shown on the demo page through the `colors` array, which is laid out in rows of three.
 

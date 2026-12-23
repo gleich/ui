@@ -206,6 +206,10 @@
 		</Section>
 
 		<Section id="logo" name="<Logo/>">
+			<p>
+				The squares break off from each other as it animates in, which can be turned off with the
+				animateIn prop.
+			</p>
 			<div class="logo-demo">
 				<Logo />
 			</div>

@@ -2,14 +2,25 @@
 	const {
 		invert = false,
 		stroke = '6',
-		letterScale = 1
-	}: { invert?: boolean; stroke?: string; letterScale?: number } = $props();
+		letterScale = 1,
+		animateIn = true
+	}: {
+		invert?: boolean;
+		stroke?: string;
+		letterScale?: number;
+		animateIn?: boolean;
+	} = $props();
 
 	// how far each square ends up from the stack, in the order that they break off
 	const angles = [67.5, 45, 20, 0];
 </script>
 
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="45 45 410 410">
+<svg
+	class:animate-in={animateIn}
+	xmlns="http://www.w3.org/2000/svg"
+	fill="none"
+	viewBox="45 45 410 410"
+>
 	<g
 		class="lines"
 		stroke-width={stroke}
@@ -49,12 +60,19 @@
 	}
 
 	.lines {
-		animation: spin infinite 20s linear 0.4s;
+		animation: spin infinite 20s linear;
 		will-change: transform;
 	}
 
 	rect {
 		transform: rotate(var(--angle));
+	}
+
+	.animate-in .lines {
+		animation-delay: 0.4s;
+	}
+
+	.animate-in rect {
 		animation: break-off 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) calc(0.4s + var(--order) * 0.2s)
 			backwards;
 	}
@@ -77,7 +95,7 @@
 
 	@media (prefers-reduced-motion: reduce) {
 		.lines,
-		rect {
+		.animate-in rect {
 			animation: none;
 		}
 	}

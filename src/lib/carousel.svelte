@@ -16,6 +16,9 @@
 
 	let carousel: HTMLElement;
 	let track: HTMLDivElement;
+	let toggle = $state<HTMLButtonElement>();
+
+	let stopped = $state(false);
 
 	// the scroll positions that the track can rest at, items that share the last screen share a stop
 	let stops = $state<number[]>([]);
@@ -96,11 +99,13 @@
 	});
 
 	$effect(() => {
-		if (!autoplay || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (!autoplay || stopped || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 		const timer = setInterval(() => {
 			const inUse = carousel.matches(':hover, :has(:focus-visible)');
-			if (!inUse && !scrubbing) move(1);
+			// the pointer and focus stay on the toggle after pressing it, which should not hold up the scroll
+			const onToggle = toggle?.matches(':hover, :focus-visible');
+			if ((!inUse || onToggle) && !scrubbing) move(1);
 		}, interval * 1000);
 		return () => clearInterval(timer);
 	});
@@ -145,6 +150,26 @@
 			/>
 		{/if}
 		{@render control(1, 'Next')}
+		{#if autoplay && stops.length > 1}
+			<button
+				bind:this={toggle}
+				class="toggle"
+				onclick={() => (stopped = !stopped)}
+				aria-label={stopped ? 'Start autoscroll' : 'Stop autoscroll'}
+			>
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					<path d={stopped ? 'M9 7L16 12L9 17Z' : 'M9 7V17M15 7V17'} />
+				</svg>
+			</button>
+		{/if}
 	</div>
 </section>
 
@@ -177,7 +202,7 @@
 		width: 20px;
 		height: 20px;
 		/* drawn pointing right, mirrored for the previous button */
-		scale: var(--direction) 1;
+		scale: var(--direction, 1) 1;
 	}
 
 	/* the stem grows into the chevron to form an arrow, from https://microinteractions.dev/chevron-morph */
@@ -214,6 +239,13 @@
 		button:hover .stem {
 			opacity: 1;
 			transform: none;
+		}
+	}
+
+	/* autoscroll never runs with reduced motion, so there is nothing to stop */
+	@media (prefers-reduced-motion: reduce) {
+		.toggle {
+			display: none;
 		}
 	}
 

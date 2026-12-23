@@ -181,7 +181,8 @@
 			<p>
 				Scrolls through its children on a timer, pausing while it is hovered or focused. The
 				interval prop sets how many seconds it waits between scrolls, and the autoplay prop can turn
-				the timer off. The buttons, dots, and swiping move it manually.
+				the timer off. The buttons, dots, and swiping move it manually, and the pause button stops
+				the timer until it is pressed again.
 			</p>
 			<Carousel>
 				{#each { length: 8 }, i (i)}

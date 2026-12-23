@@ -51,7 +51,7 @@
 	});
 </script>
 
-{#snippet control(direction: 1 | -1, label: string, path: string)}
+{#snippet control(direction: 1 | -1, label: string)}
 	<button onclick={() => press(direction)} aria-label={label} style:--direction={direction}>
 		{#key presses[direction]}
 			<svg
@@ -59,11 +59,14 @@
 				viewBox="0 0 24 24"
 				fill="none"
 				stroke="currentColor"
-				stroke-width="2.5"
+				stroke-width="2"
 				stroke-linecap="round"
 				stroke-linejoin="round"
-				aria-hidden="true"><path d={path} /></svg
+				aria-hidden="true"
 			>
+				<path class="chevron" d="M10 7L15 12L10 17" />
+				<path class="stem" d="M8 12H16" />
+			</svg>
 		{/key}
 	</button>
 {/snippet}
@@ -78,8 +81,8 @@
 		{@render children()}
 	</div>
 	<div class="controls">
-		{@render control(-1, 'Previous', 'm15 18-6-6 6-6')}
-		{@render control(1, 'Next', 'm9 18 6-6-6-6')}
+		{@render control(-1, 'Previous')}
+		{@render control(1, 'Next')}
 	</div>
 </section>
 
@@ -100,7 +103,7 @@
 
 	button {
 		flex-shrink: 0;
-		padding: 7px;
+		padding: 5px;
 		overflow: hidden;
 	}
 
@@ -110,13 +113,47 @@
 
 	svg {
 		display: block;
-		width: 16px;
-		height: 16px;
-		transition: translate 0.2s var(--ease);
+		width: 20px;
+		height: 20px;
+		/* drawn pointing right, mirrored for the previous button */
+		scale: var(--direction) 1;
 	}
 
-	button:hover svg {
-		translate: calc(var(--direction) * 2px);
+	/* the stem grows into the chevron to form an arrow, from https://microinteractions.dev/chevron-morph */
+	.chevron,
+	.stem {
+		transition:
+			opacity 0.19s var(--ease),
+			transform 0.19s var(--ease);
+	}
+
+	.stem {
+		opacity: 0;
+		transform: scaleX(0.5);
+		transform-box: fill-box;
+		transform-origin: left center;
+	}
+
+	button:focus-visible .chevron {
+		transform: translateX(2px);
+		transition-duration: 0s;
+	}
+
+	button:focus-visible .stem {
+		opacity: 1;
+		transform: none;
+		transition-duration: 0s;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		button:hover .chevron {
+			transform: translateX(2px);
+		}
+
+		button:hover .stem {
+			opacity: 1;
+			transform: none;
+		}
 	}
 
 	.pressed {
@@ -130,11 +167,11 @@
 			animation-timing-function: ease-in;
 		}
 		40% {
-			transform: translateX(calc(var(--direction) * 26px));
+			transform: translateX(26px);
 			animation-timing-function: step-end;
 		}
 		41% {
-			transform: translateX(calc(var(--direction) * -26px));
+			transform: translateX(-26px);
 			animation-timing-function: var(--ease);
 		}
 		100% {

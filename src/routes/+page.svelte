@@ -1,5 +1,6 @@
 <script>
 	import Card from '$lib/card.svelte';
+	import Carousel from '$lib/carousel.svelte';
 	import Copyright from '$lib/copyright.svelte';
 	import DynamicHead from '$lib/dynamic-head.svelte';
 	import Error from '$lib/error.svelte';
@@ -40,6 +41,11 @@
 		{ id: 'layout', label: '<Layout/>', description: 'Centered page content with a max width' },
 		{ id: 'scrolling', label: '<Scrolling/>', description: 'Text that scrolls when it overflows' },
 		{ id: 'card', label: '<Card/>', description: 'Bordered container' },
+		{
+			id: 'carousel',
+			label: '<Carousel/>',
+			description: 'Row of elements that scrolls through itself'
+		},
 		{ id: 'section', label: '<Section/>', description: 'Card with a labeled header' },
 		{ id: 'copyright', label: '<Copyright/>', description: 'Copyright footer' },
 		{ id: 'logo', label: '<Logo/>', description: 'Logo on its own' },
@@ -50,6 +56,17 @@
 			description: 'Table of contents that follows the scroll'
 		}
 	];
+
+	const installCommand = 'npm install -D @gleich/ui';
+	let copied = $state(false);
+	let copiedTimeout = 0;
+
+	async function copyInstallCommand() {
+		await navigator.clipboard.writeText(installCommand);
+		copied = true;
+		clearTimeout(copiedTimeout);
+		copiedTimeout = window.setTimeout(() => (copied = false), 1000);
+	}
 </script>
 
 <DynamicHead
@@ -65,6 +82,20 @@
 		</div>
 
 		<h1>@gleich/ui</h1>
+
+		<a
+			class="npm"
+			href="https://www.npmjs.com/package/@gleich/ui"
+			target="_blank"
+			aria-label="View @gleich/ui on npm"
+		>
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+				<path
+					d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"
+				/>
+			</svg>
+			<span>npm</span>
+		</a>
 	</div>
 
 	<p class="description">
@@ -74,7 +105,32 @@
 
 	<p class="install">
 		Installed with
-		<span class="install-cmd">npm install -D @gleich/ui</span>
+		<span class="install-cmd">
+			{installCommand}
+			<button
+				class="copy"
+				class:copied
+				onclick={copyInstallCommand}
+				aria-label={copied ? 'Copied' : 'Copy install command'}
+			>
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					aria-hidden="true"
+				>
+					{#if copied}
+						<path d="M20 6 9 17l-5-5" />
+					{:else}
+						<rect x="9" y="9" width="12" height="12" rx="2" />
+						<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+					{/if}
+				</svg>
+			</button>
+		</span>
 	</p>
 
 	<div class="sections">
@@ -134,6 +190,20 @@
 			</Card>
 		</Section>
 
+		<Section id="carousel" name="<Carousel/>">
+			<p>
+				Scrolls through its children on a timer, pausing while it is hovered or focused. The buttons
+				and swiping move it manually.
+			</p>
+			<Carousel>
+				{#each { length: 8 }, i (i)}
+					<Card>
+						<div class="carousel-demo">Card {i + 1}</div>
+					</Card>
+				{/each}
+			</Carousel>
+		</Section>
+
 		<Section id="section" name="<Section/>">
 			<p>Card with its name in a tab at the top left. This page is built with it.</p>
 			<Section id="section-demo" name="Demo">
@@ -175,13 +245,57 @@
 	}
 
 	.install-cmd {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
 		background-color: var(--green-background);
 		color: var(--green-foreground);
-		padding: 0px 5px;
+		padding: 0px 2px 0px 6px;
 		border: 1px solid var(--green-border);
-		border-radius: 2px;
+		border-radius: 6px;
 		font-family: 'IBM Plex Mono';
 		font-size: 15px;
+	}
+
+	.copy {
+		display: flex;
+		padding: 4px;
+		background: none;
+		box-shadow: none;
+		color: inherit;
+		border-radius: 4px;
+		transition-duration: 0.1s;
+	}
+
+	.copy:hover {
+		background-color: var(--green-border);
+	}
+
+	.copy:active {
+		transform: scale(0.8);
+	}
+
+	.copy.copied {
+		background-color: var(--green-foreground);
+		color: var(--green-background);
+	}
+
+	.copy svg {
+		width: 14px;
+		height: 14px;
+	}
+
+	.copied svg {
+		animation: pop 0.2s var(--ease);
+	}
+
+	@keyframes pop {
+		0% {
+			transform: scale(0.3);
+		}
+		50% {
+			transform: scale(1.35);
+		}
 	}
 
 	.sections {
@@ -202,6 +316,31 @@
 		align-items: center;
 	}
 
+	.npm {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin-left: auto;
+		padding: 8px 12px;
+		background-color: var(--red-background);
+		color: var(--red-foreground);
+		border: 1px solid var(--red-border);
+		border-radius: var(--border-radius);
+		font-weight: 600;
+		line-height: 1;
+		text-decoration: none;
+		transition: background-color 0.15s var(--ease);
+	}
+
+	.npm:hover {
+		background-color: color-mix(in srgb, var(--red-background), var(--red-border) 35%);
+	}
+
+	.npm svg {
+		width: 18px;
+		height: 18px;
+	}
+
 	.colors {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -217,8 +356,33 @@
 		width: 200px;
 	}
 
+	.carousel-demo {
+		display: grid;
+		place-items: center;
+		width: 200px;
+		height: 100px;
+	}
+
 	.logo-demo {
 		width: 100px;
 		height: 100px;
+	}
+
+	@media (max-width: 450px) {
+		.title {
+			gap: 10px;
+		}
+
+		.title h1 {
+			font-size: min(35px, 9vw);
+		}
+
+		.npm {
+			padding: 8px;
+		}
+
+		.npm span {
+			display: none;
+		}
 	}
 </style>

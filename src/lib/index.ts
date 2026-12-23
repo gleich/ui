@@ -1,4 +1,5 @@
 import Card from './card.svelte';
+import Carousel from './carousel.svelte';
 import Copyright from './copyright.svelte';
 import DynamicHead, { type OpenGraphImage } from './dynamic-head.svelte';
 import Error from './error.svelte';
@@ -13,6 +14,7 @@ import TickRail, { type TickRailItem } from './tick-rail.svelte';
 
 export {
 	Card,
+	Carousel,
 	Copyright,
 	DynamicHead,
 	type OpenGraphImage,

@@ -38,7 +38,6 @@
 		rgba(255, 255, 255, 0.06),
 		rgba(0, 0, 0, 0.14)
 	);
-	--section-name-highlight: rgba(255, 255, 255, 0.13);
 
 	--green-foreground: rgb(0 217 107);
 	--green-background: rgb(37 54 48);
@@ -84,7 +83,6 @@
 		--border: rgb(186, 186, 186);
 		--section-name-background-color: #eaeaea;
 		--section-name-gradient: var(--surface-gradient);
-		--section-name-highlight: var(--surface-highlight);
 
 		--green-foreground: rgb(15, 70, 17);
 		--green-background: rgb(179, 228, 183);
@@ -125,6 +123,8 @@ html {
 	background-color: var(--actual-background-color);
 	scrollbar-width: 0.2rem;
 	overflow-y: scroll;
+	position: relative;
+	min-height: 100%;
 
 	/* default font configuration */
 	font-feature-settings: 'zero';
@@ -140,7 +140,7 @@ html {
 /* static texture: the stripes are thinner than a pixel, so they alias into noise */
 html::before {
 	content: '';
-	position: fixed;
+	position: absolute;
 	inset: 0;
 	z-index: -1;
 	pointer-events: none;

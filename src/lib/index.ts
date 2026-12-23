@@ -7,6 +7,7 @@ import Layout from './layout.svelte';
 import Logo from './logo.svelte';
 import NavLogo from './nav-logo.svelte';
 import Scrolling from './scrolling.svelte';
+import Section from './section.svelte';
 import TickRail, { type TickRailItem } from './tick-rail.svelte';
 
 export {
@@ -20,6 +21,7 @@ export {
 	Logo,
 	NavLogo,
 	Scrolling,
+	Section,
 	TickRail,
 	type TickRailItem
 };

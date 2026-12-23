@@ -193,80 +193,88 @@
 <svelte:window onscroll={handleScroll} onresize={scheduleTrack} onkeydown={handleWindowKeydown} />
 
 {#if items.length > 0}
-	<nav
-		aria-label={label}
-		style:--count={items.length}
-		onpointerenter={handlePointerEnter}
-		onpointerleave={handlePointerLeave}
-	>
-		<div class="ticks" role="presentation" bind:this={ticks} onpointermove={handlePointerMove}>
-			{#each items as item, index (item.id)}
-				<a
-					class="tick"
-					class:lit={center !== null && index === preview}
-					href="#{item.id}"
-					aria-label={item.label}
-					aria-describedby={item.description ? `${uid}-${index}` : undefined}
-					aria-current={index === current ? 'location' : undefined}
-					onclick={(event) => handleClick(event, index)}
-					onfocus={(event) => handleFocus(event, index)}
-					onblur={handleBlur}
-					onkeydown={(event) => handleTickKeydown(event, index)}
-				>
-					<span class="line" style:transform="scaleX({tickScale(index)})"></span>
-				</a>
-				{#if item.description}
-					<span id="{uid}-{index}" hidden>{item.description}</span>
-				{/if}
-			{/each}
-		</div>
+	<div class="rail">
+		<nav
+			aria-label={label}
+			style:--count={items.length}
+			onpointerenter={handlePointerEnter}
+			onpointerleave={handlePointerLeave}
+		>
+			<div class="ticks" role="presentation" bind:this={ticks} onpointermove={handlePointerMove}>
+				{#each items as item, index (item.id)}
+					<a
+						class="tick"
+						class:lit={center !== null && index === preview}
+						href="#{item.id}"
+						aria-label={item.label}
+						aria-describedby={item.description ? `${uid}-${index}` : undefined}
+						aria-current={index === current ? 'location' : undefined}
+						onclick={(event) => handleClick(event, index)}
+						onfocus={(event) => handleFocus(event, index)}
+						onblur={handleBlur}
+						onkeydown={(event) => handleTickKeydown(event, index)}
+					>
+						<span class="line" style:transform="scaleX({tickScale(index)})"></span>
+					</a>
+					{#if item.description}
+						<span id="{uid}-{index}" hidden>{item.description}</span>
+					{/if}
+				{/each}
+			</div>
 
-		{#if currentItem}
-			{#key current}
-				<span
-					class="current"
-					class:hidden={open || center !== null}
-					style:--row={current}
-					aria-hidden="true"
-					transition:fade={{ duration: FADE_DURATION }}
-				>
-					{currentItem.label}
-				</span>
-			{/key}
-		{/if}
-
-		{#if open && previewItem}
-			<a
-				class="card"
-				href="#{previewItem.id}"
-				style:--row={preview}
-				tabindex="-1"
-				aria-hidden="true"
-				onclick={(event) => handleClick(event, preview)}
-				transition:fade={{ duration: FADE_DURATION }}
-			>
-				{#key preview}
-					<span class="preview">
-						<span class="title">{previewItem.label}</span>
-						{#if previewItem.description}
-							<span class="description">{previewItem.description}</span>
-						{/if}
+			{#if currentItem}
+				{#key current}
+					<span
+						class="current"
+						class:hidden={open || center !== null}
+						style:--row={current}
+						aria-hidden="true"
+						transition:fade={{ duration: FADE_DURATION }}
+					>
+						{currentItem.label}
 					</span>
 				{/key}
-			</a>
-		{/if}
-	</nav>
+			{/if}
+
+			{#if open && previewItem}
+				<a
+					class="card"
+					href="#{previewItem.id}"
+					style:--row={preview}
+					tabindex="-1"
+					aria-hidden="true"
+					onclick={(event) => handleClick(event, preview)}
+					transition:fade={{ duration: FADE_DURATION }}
+				>
+					{#key preview}
+						<span class="preview">
+							<span class="title">{previewItem.label}</span>
+							{#if previewItem.description}
+								<span class="description">{previewItem.description}</span>
+							{/if}
+						</span>
+					{/key}
+				</a>
+			{/if}
+		</nav>
+	</div>
 {/if}
 
 <style>
-	nav {
-		--row-height: min(24px, calc((100vh - 64px) / var(--count)));
-		position: fixed;
-		top: 50%;
-		left: 0;
+	/* sits beside its nearest positioned ancestor and spans its height so that nav can stick */
+	.rail {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(100% + 8px);
 		z-index: 10;
 		width: 48px;
-		transform: translateY(-50%);
+	}
+
+	nav {
+		--row-height: min(24px, calc((100vh - 64px) / var(--count)));
+		position: sticky;
+		top: 20px;
 	}
 
 	.tick {
@@ -304,7 +312,7 @@
 		top: 0;
 		left: 36px;
 		/* stay within the space beside the content from Layout */
-		max-width: calc((100vw - 1000px) / 2 - 44px);
+		max-width: calc((100vw - 1000px) / 2 - 52px);
 		overflow: hidden;
 		color: var(--green-foreground);
 		font-size: 13px;
@@ -324,7 +332,7 @@
 	.card {
 		position: absolute;
 		top: 0;
-		left: 100%;
+		right: 100%;
 		width: max-content;
 		max-width: 260px;
 		padding: 8px 12px;
@@ -376,7 +384,7 @@
 
 	/* below this width the rail would overlap the 1040px wide content from Layout */
 	@media (max-width: 1139px) {
-		nav {
+		.rail {
 			display: none;
 		}
 	}

@@ -7,6 +7,7 @@
 	import Logo from '$lib/logo.svelte';
 	import NavLogo from '$lib/nav-logo.svelte';
 	import Scrolling from '$lib/scrolling.svelte';
+	import Section from '$lib/section.svelte';
 	import TickRail from '$lib/tick-rail.svelte';
 	import Color from './color.svelte';
 
@@ -19,6 +20,7 @@
 		{ id: 'layout', label: '<Layout/>', description: 'Centered page content with a max width' },
 		{ id: 'scrolling', label: '<Scrolling/>', description: 'Text that scrolls when it overflows' },
 		{ id: 'card', label: '<Card/>', description: 'Bordered container' },
+		{ id: 'section', label: '<Section/>', description: 'Card with a labeled header' },
 		{ id: 'copyright', label: '<Copyright/>', description: 'Copyright footer' },
 		{ id: 'logo', label: '<Logo/>', description: 'Logo on its own' },
 		{ id: 'nav-logo', label: '<NavLogo/>', description: 'Logo sized for navigation' },
@@ -35,8 +37,6 @@
 	description="Shared UI components used across my personal projects"
 	manifest="/site.webmanifest"
 />
-
-<TickRail items={sections} />
 
 <main>
 	<div class="title">
@@ -57,107 +57,106 @@
 		<span class="install-cmd">npm install -D @gleich/ui</span>
 	</p>
 
-	<section id="colors">
-		<h2>Colors</h2>
+	<div class="sections">
+		<TickRail items={sections} />
 
-		<div class="colors">
-			<Color variable="--green-foreground" />
-			<Color variable="--green-border" />
-			<Color variable="--green-background" />
+		<Section id="colors" name="Colors">
+			<div class="colors">
+				<Color variable="--green-foreground" />
+				<Color variable="--green-border" />
+				<Color variable="--green-background" />
 
-			<Color variable="--yellow-foreground" />
-			<Color variable="--yellow-background" />
-			<Color variable="--yellow-border" />
+				<Color variable="--yellow-foreground" />
+				<Color variable="--yellow-background" />
+				<Color variable="--yellow-border" />
 
-			<Color variable="--red-foreground" />
-			<Color variable="--red-background" />
-			<Color variable="--red-border" />
+				<Color variable="--red-foreground" />
+				<Color variable="--red-background" />
+				<Color variable="--red-border" />
 
-			<Color variable="--button-background" />
-			<Color variable="--border" />
-			<Color variable="--background" />
-			<Color variable="--actual-background-color" />
-			<Color variable="--section-name-background-color" />
+				<Color variable="--button-background" />
+				<Color variable="--border" />
+				<Color variable="--background" />
+				<Color variable="--actual-background-color" />
+				<Color variable="--section-name-background-color" />
 
-			<Color variable="--blue-foreground" />
-		</div>
-	</section>
+				<Color variable="--blue-foreground" />
+			</div>
+		</Section>
 
-	<section id="link">
-		<h2>&lt;a/&gt;</h2>
-		<a href="https://mattglei.ch" target="_blank">mattglei.ch</a>
-	</section>
+		<Section id="link" name="<a/>">
+			<a href="https://mattglei.ch" target="_blank">mattglei.ch</a>
+		</Section>
 
-	<section id="button">
-		<h2>&lt;button/&gt;</h2>
-		<button class="button-demo">Demo</button>
-	</section>
+		<Section id="button" name="<button/>">
+			<button class="button-demo">Demo</button>
+		</Section>
 
-	<section id="error">
-		<h2>&lt;Error/&gt;</h2>
-		<Error msg="Error demo" />
-	</section>
+		<Section id="error" name="<Error/>">
+			<Error msg="Error demo" />
+		</Section>
 
-	<section id="image">
-		<h2>&lt;Image/&gt;</h2>
-		<p>
-			Allows for a blur hash to be provided and swapped out once the image has loaded in. Similar to
-			Next.js's Image component.
-		</p>
-		<Image
-			src="https://mattglei.ch/opengraph.png"
-			width={1200}
-			height={630}
-			alt="Opengraph demo image"
-		/>
-	</section>
+		<Section id="image" name="<Image/>">
+			<p>
+				Allows for a blur hash to be provided and swapped out once the image has loaded in. Similar
+				to Next.js's Image component.
+			</p>
+			<Image
+				src="https://mattglei.ch/opengraph.png"
+				width={1200}
+				height={630}
+				alt="Opengraph demo image"
+			/>
+		</Section>
 
-	<section id="layout">
-		<h2>&lt;Layout/&gt;</h2>
-		<p>
-			Aligns the content to the middle, makes the width max out at 1040px, and adds padding in all
-			directions.
-		</p>
-	</section>
+		<Section id="layout" name="<Layout/>">
+			<p>
+				Aligns the content to the middle, makes the width max out at 1040px, and adds padding in all
+				directions.
+			</p>
+		</Section>
 
-	<section id="scrolling">
-		<h2>&lt;Scrolling/&gt;</h2>
-		<div class="scrolling-demo">
-			<Scrolling>This text scrolls when the text element overflows</Scrolling>
-		</div>
-	</section>
+		<Section id="scrolling" name="<Scrolling/>">
+			<div class="scrolling-demo">
+				<Scrolling>This text scrolls when the text element overflows</Scrolling>
+			</div>
+		</Section>
 
-	<section id="card">
-		<h2>&lt;Card/&gt;</h2>
-		<Card>
-			<p>Card</p>
-		</Card>
-	</section>
+		<Section id="card" name="<Card/>">
+			<Card>
+				<p>Card</p>
+			</Card>
+		</Section>
 
-	<section id="copyright">
-		<h2>&lt;Copyright/&gt;</h2>
-		<Copyright repo="gleich/ui" />
-	</section>
+		<Section id="section" name="<Section/>">
+			<p>Card with its name in a tab at the top left. This page is built with it.</p>
+			<Section id="section-demo" name="Demo">
+				<p>Section content</p>
+			</Section>
+		</Section>
 
-	<section id="logo">
-		<h2>&lt;Logo/&gt;</h2>
-		<div class="logo-demo">
-			<Logo />
-		</div>
-	</section>
+		<Section id="copyright" name="<Copyright/>">
+			<Copyright repo="gleich/ui" />
+		</Section>
 
-	<section id="nav-logo">
-		<h2>&lt;NavLogo/&gt;</h2>
-		<NavLogo />
-	</section>
+		<Section id="logo" name="<Logo/>">
+			<div class="logo-demo">
+				<Logo />
+			</div>
+		</Section>
 
-	<section id="tick-rail">
-		<h2>&lt;TickRail/&gt;</h2>
-		<p>
-			Table of contents fixed to the left side of the page. The current tick follows the scroll, and
-			hovering a tick previews its section. Hidden on viewports under 1140px wide.
-		</p>
-	</section>
+		<Section id="nav-logo" name="<NavLogo/>">
+			<NavLogo />
+		</Section>
+
+		<Section id="tick-rail" name="<TickRail/>">
+			<p>
+				Table of contents that sticks to the right side of its nearest positioned ancestor. The
+				current tick follows the scroll, and hovering a tick previews its section. Hidden on
+				viewports under 1140px wide.
+			</p>
+		</Section>
+	</div>
 </main>
 
 <style>
@@ -179,18 +178,12 @@
 		font-size: 15px;
 	}
 
-	section {
-		border: 1px solid var(--button-border);
-		padding: 10px;
-		margin: 20px 0;
-		scroll-margin-top: 20px;
-		box-shadow: var(--card-shadow);
-		border-radius: var(--border-radius);
-		background-color: var(--background);
-	}
-
-	section h2 {
-		margin-bottom: 20px;
+	.sections {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		margin-top: 20px;
 	}
 
 	.description {
@@ -210,6 +203,7 @@
 	}
 
 	.button-demo {
+		align-self: flex-start;
 		padding: 10px 20px;
 	}
 

@@ -15,7 +15,7 @@
 	const REST_SCALE = 1 / 3;
 	const CURRENT_SCALE = 2 / 3;
 	const FALLOFF_ROWS = 3;
-	const READ_LINE = 0.3;
+	const READ_LINE = 0.5;
 	const OPEN_DELAY = 80;
 	const CLOSE_DELAY = 120;
 	const SCROLL_SETTLE = 150;
@@ -63,8 +63,9 @@
 		const leadOut =
 			1 - scrollProgress(maxScroll - scrollY, innerHeight * (1 - READ_LINE), maxScroll);
 
-		// The read line starts at the top of the viewport and ends at the bottom, so the first section
-		// is always current at the top of the page and short sections at the end aren't skipped.
+		// The read line sits at the center of the viewport. It starts at the top and ends at the bottom,
+		// so the first section is always current at the top of the page and short sections at the end
+		// aren't skipped.
 		const line = innerHeight * (READ_LINE * leadIn + (1 - READ_LINE) * leadOut);
 
 		let next = 0;

@@ -35,7 +35,7 @@
 		place-items: center;
 		height: 48px;
 		border: 1px solid var(--button-border);
-		border-radius: 8px;
+		border-radius: 12px;
 		color: white;
 		font-family: 'IBM Plex Mono', monospace;
 		font-size: 14px;

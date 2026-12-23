@@ -19,7 +19,7 @@
 	.code {
 		position: relative;
 		border: 1px solid var(--button-border);
-		border-radius: 8px;
+		border-radius: 12px;
 		overflow: hidden;
 	}
 
@@ -34,7 +34,7 @@
 
 	.code :global(pre:focus-visible) {
 		outline-offset: -2px;
-		border-radius: 8px;
+		border-radius: 12px;
 	}
 
 	.code :global(code) {
@@ -49,7 +49,7 @@
 		top: 6px;
 		right: 6px;
 		border: 1px solid var(--button-border);
-		border-radius: 5px;
+		border-radius: 8px;
 		background-color: var(--background);
 	}
 

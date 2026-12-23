@@ -50,7 +50,7 @@
 		background: none;
 		box-shadow: none;
 		color: inherit;
-		border-radius: 4px;
+		border-radius: 7px;
 		transition-duration: 0.1s;
 	}
 

@@ -245,7 +245,7 @@
 		color: var(--green-foreground);
 		padding: 4px 4px 4px 8px;
 		border: 1px solid var(--green-border);
-		border-radius: 6px;
+		border-radius: 11px;
 		font-family: 'IBM Plex Mono';
 		font-size: 15px;
 	}

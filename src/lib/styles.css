@@ -24,6 +24,7 @@
 	/* the actual color of the background once the textured background is applied */
 	--actual-background-color: rgb(34, 35, 37);
 	--background: rgb(41, 43, 45);
+	--static-opacity: 0.03;
 	--border: rgb(67, 67, 67);
 	--section-name-background-color: #343537;
 
@@ -62,6 +63,7 @@
 		--actual-background: #f4f4f4;
 		--background: #f4f4f4;
 		--actual-background-color: #f4f4f4;
+		--static-opacity: 0.035;
 		--border: rgb(186, 186, 186);
 		--section-name-background-color: #eaeaea;
 
@@ -114,6 +116,20 @@ html {
 	-webkit-text-size-adjust: 100%;
 	text-rendering: optimizeLegibility;
 	-moz-osx-font-smoothing: grayscale;
+}
+
+/* static texture: the stripes are thinner than a pixel, so they alias into noise */
+html::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	opacity: var(--static-opacity);
+	background:
+		repeating-radial-gradient(at 47.3% 58.9%, #000 0 0.0001%, #fff 0 0.0002%) 0 0 / 600px 600px,
+		repeating-conic-gradient(at 53.9% 44.3%, #000 0 0.0001%, #fff 0 0.0002%) 0 0 / 500px 500px;
+	background-blend-mode: difference;
 }
 
 ::selection {

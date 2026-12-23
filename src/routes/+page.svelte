@@ -36,7 +36,7 @@
 
 	const sections = [
 		{ id: 'colors', label: 'Colors', description: 'Color variables for light and dark mode' },
-		{ id: 'link', label: '<Link/>', description: 'Link with an arrow when it is external' },
+		{ id: 'link', label: '<Link/>', description: 'Opens in a new tab when it is external' },
 		{ id: 'button', label: '<button/>', description: 'Default button styling' },
 		{ id: 'error', label: '<Error/>', description: 'Error message' },
 		{ id: 'image', label: '<Image/>', description: 'Image with a blur hash placeholder' },
@@ -117,7 +117,7 @@
 		</Section>
 
 		<Section id="link" name="<Link/>">
-			<p>External links open in a new tab and have an arrow that moves on hover.</p>
+			<p>External links open in a new tab.</p>
 			<p>External: <Link href="https://mattglei.ch">mattglei.ch</Link></p>
 			<p>Internal: <Link href="#colors">Colors</Link></p>
 			<Code name="link" />

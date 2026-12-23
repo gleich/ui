@@ -11,8 +11,8 @@
 </script>
 
 <DynamicHead
-	title="gleich/ui"
-	description="Shared UI components used across a number of my personal projects."
+	title="ui.mattglei.ch"
+	description="Shared UI components used across my personal projects"
 	manifest="/site.webmanifest"
 />
 

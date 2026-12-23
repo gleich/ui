@@ -1,12 +1,12 @@
 html {
-	font-family: 'IBM Plex Sans';
+	font-family: 'Inter', sans-serif;
 	font-weight: 500;
 	scroll-padding-top: 20px;
 }
 
 h1,
 h2 {
-	font-family: 'IBM Plex Mono';
+	font-family: 'IBM Plex Mono', monospace;
 	font-weight: 800;
 }
 
@@ -36,22 +36,8 @@ h2 {
 }
 
 @font-face {
-	font-family: 'IBM Plex Sans';
-	src: url('/fonts/ibm_plex_sans/medium.woff2');
-	font-weight: 500;
-	font-display: swap;
-}
-
-@font-face {
 	font-family: 'Inter';
-	src: url('/fonts/inter/bold.woff2');
-	font-weight: 700;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: 'Inter';
-	src: url('/fonts/inter/extra_bold.woff2');
-	font-weight: 800;
+	src: url('/fonts/inter/variable.woff2');
+	font-weight: 100 900;
 	font-display: swap;
 }

@@ -29,7 +29,7 @@
 
 	h1 {
 		font-size: 25px;
-		font-family: 'IBM Plex Sans';
+		font-family: 'IBM Plex Sans', Inter, sans-serif;
 	}
 
 	.container {

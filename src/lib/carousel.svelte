@@ -17,8 +17,6 @@
 	let carousel: HTMLElement;
 	let track: HTMLDivElement;
 
-	const presses = $state({ '-1': 0, '1': 0 });
-
 	// the scroll positions that the track can rest at, items that share the last screen share a stop
 	let stops = $state<number[]>([]);
 	let scrollLeft = $state(0);
@@ -81,11 +79,6 @@
 		track.style.scrollSnapType = '';
 	}
 
-	function press(direction: 1 | -1) {
-		presses[direction]++;
-		move(direction);
-	}
-
 	$effect(() => {
 		const sizes = new ResizeObserver(measure);
 		const observeSizes = () => {
@@ -114,22 +107,19 @@
 </script>
 
 {#snippet control(direction: 1 | -1, label: string)}
-	<button onclick={() => press(direction)} aria-label={label} style:--direction={direction}>
-		{#key presses[direction]}
-			<svg
-				class:pressed={presses[direction] > 0}
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="2"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"
-			>
-				<path class="chevron" d="M10 7L15 12L10 17" />
-				<path class="stem" d="M8 12H16" />
-			</svg>
-		{/key}
+	<button onclick={() => move(direction)} aria-label={label} style:--direction={direction}>
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<path class="chevron" d="M10 7L15 12L10 17" />
+			<path class="stem" d="M8 12H16" />
+		</svg>
 	</button>
 {/snippet}
 
@@ -176,7 +166,6 @@
 	button {
 		flex-shrink: 0;
 		padding: 5px;
-		overflow: hidden;
 	}
 
 	button:active {
@@ -225,29 +214,6 @@
 		button:hover .stem {
 			opacity: 1;
 			transform: none;
-		}
-	}
-
-	.pressed {
-		animation: fly-through 0.35s;
-	}
-
-	/* the arrow leaves through one side of the button and comes back in from the other */
-	@keyframes fly-through {
-		0% {
-			transform: translateX(0);
-			animation-timing-function: ease-in;
-		}
-		40% {
-			transform: translateX(26px);
-			animation-timing-function: step-end;
-		}
-		41% {
-			transform: translateX(-26px);
-			animation-timing-function: var(--ease);
-		}
-		100% {
-			transform: translateX(0);
 		}
 	}
 

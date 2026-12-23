@@ -1,11 +1,11 @@
 <script lang="ts">
 	import Logo from './logo.svelte';
 
-	const { width = '50px', height = width }: { width?: string; height?: string } = $props();
+	const { width = '60px', height = width }: { width?: string; height?: string } = $props();
 </script>
 
 <div class="logo" style:--width={width} style:--height={height}>
-	<Logo stroke="6" />
+	<Logo stroke="7" letterScale={1.25} />
 </div>
 
 <style>

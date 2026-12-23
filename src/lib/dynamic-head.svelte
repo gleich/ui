@@ -48,7 +48,7 @@
 
 	<!-- theme -->
 	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f4" />
-	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#222325" />
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e222a" />
 	{#if manifest}
 		<link rel="manifest" href={manifest} />
 	{/if}
@@ -69,7 +69,7 @@
 	/>
 	<link rel="icon" type="image/png" sizes="32x32" href={`${iconRoot}/favicon-32x32.png`} />
 	<link rel="icon" type="image/png" sizes="16x16" href={`${iconRoot}/favicon-16x16.png`} />
-	<link rel="mask-icon" href={`${iconRoot}/safari-pinned-tab.svg`} color="#292B2D" />
+	<link rel="mask-icon" href={`${iconRoot}/safari-pinned-tab.svg`} color="#252a33" />
 	<link rel="icon" href={`${iconRoot}/favicon.ico`} />
 
 	<!-- opengraph -->

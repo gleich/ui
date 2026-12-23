@@ -41,6 +41,7 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+		border-radius: var(--border-radius);
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;

@@ -255,7 +255,9 @@
 		position: relative;
 		display: flex;
 		overflow-x: auto;
-		padding-bottom: 1px;
+		/* room for the shadows of the items, which the track would otherwise clip */
+		padding-bottom: 10px;
+		margin-bottom: -10px;
 		scroll-behavior: smooth;
 		scroll-snap-type: x mandatory;
 		scrollbar-width: none;

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import Card from './card.svelte';
 
 	const {
 		name,
@@ -9,20 +8,23 @@
 	}: { name: string; id?: string; children: Snippet } = $props();
 </script>
 
-<Card padding="0">
-	<section {id}>
-		<h2>{name}</h2>
-		<div class="children">
-			{@render children()}
-		</div>
-	</section>
-</Card>
+<section {id}>
+	<h2>{name}</h2>
+	<div class="children">
+		{@render children()}
+	</div>
+</section>
 
 <style>
 	section {
 		display: flex;
 		flex-direction: column;
 		width: 100%;
+		border: 1px solid var(--button-border);
+		border-radius: var(--border-radius);
+		box-shadow: var(--section-shadow);
+		background-color: var(--background);
+		overflow: hidden;
 	}
 
 	h2 {

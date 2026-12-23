@@ -192,8 +192,8 @@
 
 		<Section id="carousel" name="<Carousel/>">
 			<p>
-				Scrolls through its children on a timer, pausing while it is hovered or focused. The buttons
-				and swiping move it manually.
+				Scrolls through its children on a timer, pausing while it is hovered or focused. The
+				buttons, dots, and swiping move it manually.
 			</p>
 			<Carousel>
 				{#each { length: 8 }, i (i)}

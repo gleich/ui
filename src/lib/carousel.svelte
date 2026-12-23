@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import CarouselDots from './carousel-dots.svelte';
 
 	const {
 		autoplay = true,
@@ -18,21 +19,66 @@
 
 	const presses = $state({ '-1': 0, '1': 0 });
 
+	// the scroll positions that the track can rest at, items that share the last screen share a stop
+	let stops = $state<number[]>([]);
+	let scrollLeft = $state(0);
+
+	// the scroll position measured in stops, so 1.5 is halfway between the second and third
+	const position = $derived.by(() => {
+		const index = stops.findLastIndex((stop) => stop <= scrollLeft);
+		if (index === -1 || index === stops.length - 1) return Math.max(index, 0);
+		return index + (scrollLeft - stops[index]) / (stops[index + 1] - stops[index]);
+	});
+
 	// where an unfinished scroll will end, so quick clicks move on from there
-	let target: number | undefined;
+	let target = $state<number>();
+	const destination = $derived(target === undefined ? Math.round(position) : stops.indexOf(target));
+	let scrubbing = false;
+
+	function measure() {
+		const end = track.scrollWidth - track.clientWidth;
+		stops = Array.from(track.children, (item) =>
+			Math.min((item as HTMLElement).offsetLeft, end)
+		).filter((stop, i, all) => i === 0 || stop - all[i - 1] > 1);
+		scrollLeft = track.scrollLeft;
+	}
+
+	function scrollTo(left: number) {
+		target = left;
+		track.scrollTo({ left });
+	}
 
 	function move(direction: 1 | -1) {
-		const end = track.scrollWidth - track.clientWidth;
 		const current = target ?? track.scrollLeft;
-		const stops = Array.from(track.children, (item) =>
-			Math.min((item as HTMLElement).offsetLeft, end)
-		);
-
-		target =
+		scrollTo(
 			direction === 1
 				? (stops.find((stop) => stop > current + 1) ?? 0)
-				: (stops.findLast((stop) => stop < current - 1) ?? end);
-		track.scrollTo({ left: target });
+				: (stops.findLast((stop) => stop < current - 1) ?? stops[stops.length - 1])
+		);
+	}
+
+	function scrub(position: number) {
+		scrubbing = true;
+		track.style.scrollSnapType = 'none';
+
+		const index = Math.floor(position);
+		const next = stops[index + 1] ?? stops[index];
+		const left = stops[index] + (next - stops[index]) * (position - index);
+		track.scrollTo({ left, behavior: 'instant' });
+		scrollLeft = left;
+	}
+
+	function select(index: number) {
+		scrubbing = false;
+		if (Math.abs(track.scrollLeft - stops[index]) < 1) finishScroll();
+		else scrollTo(stops[index]);
+	}
+
+	// snapping waits for the scroll to end, turning it on any earlier would jump to the nearest item
+	function finishScroll() {
+		if (scrubbing) return;
+		target = undefined;
+		track.style.scrollSnapType = '';
 	}
 
 	function press(direction: 1 | -1) {
@@ -41,11 +87,27 @@
 	}
 
 	$effect(() => {
+		const sizes = new ResizeObserver(measure);
+		const observeSizes = () => {
+			sizes.disconnect();
+			for (const element of [track, ...track.children]) sizes.observe(element);
+		};
+		const items = new MutationObserver(observeSizes);
+
+		observeSizes();
+		items.observe(track, { childList: true });
+		return () => {
+			sizes.disconnect();
+			items.disconnect();
+		};
+	});
+
+	$effect(() => {
 		if (!autoplay || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
 		const timer = setInterval(() => {
 			const inUse = carousel.matches(':hover, :has(:focus-visible)');
-			if (!inUse) move(1);
+			if (!inUse && !scrubbing) move(1);
 		}, interval * 1000);
 		return () => clearInterval(timer);
 	});
@@ -76,12 +138,22 @@
 		bind:this={track}
 		class="track"
 		style:gap={`${gap}px`}
-		onscrollend={() => (target = undefined)}
+		onscroll={() => (scrollLeft = track.scrollLeft)}
+		onscrollend={finishScroll}
 	>
 		{@render children()}
 	</div>
 	<div class="controls">
 		{@render control(-1, 'Previous')}
+		{#if stops.length > 1}
+			<CarouselDots
+				count={stops.length}
+				{position}
+				{destination}
+				onselect={select}
+				onscrub={scrub}
+			/>
+		{/if}
 		{@render control(1, 'Next')}
 	</div>
 </section>

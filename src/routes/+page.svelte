@@ -7,7 +7,27 @@
 	import Logo from '$lib/logo.svelte';
 	import NavLogo from '$lib/nav-logo.svelte';
 	import Scrolling from '$lib/scrolling.svelte';
+	import TickRail from '$lib/tick-rail.svelte';
 	import Color from './color.svelte';
+
+	const sections = [
+		{ id: 'colors', label: 'Colors', description: 'Color variables for light and dark mode' },
+		{ id: 'link', label: '<a/>', description: 'Default link styling' },
+		{ id: 'button', label: '<button/>', description: 'Default button styling' },
+		{ id: 'error', label: '<Error/>', description: 'Error message' },
+		{ id: 'image', label: '<Image/>', description: 'Image with a blur hash placeholder' },
+		{ id: 'layout', label: '<Layout/>', description: 'Centered page content with a max width' },
+		{ id: 'scrolling', label: '<Scrolling/>', description: 'Text that scrolls when it overflows' },
+		{ id: 'card', label: '<Card/>', description: 'Bordered container' },
+		{ id: 'copyright', label: '<Copyright/>', description: 'Copyright footer' },
+		{ id: 'logo', label: '<Logo/>', description: 'Logo on its own' },
+		{ id: 'nav-logo', label: '<NavLogo/>', description: 'Logo sized for navigation' },
+		{
+			id: 'tick-rail',
+			label: '<TickRail/>',
+			description: 'Table of contents that follows the scroll'
+		}
+	];
 </script>
 
 <DynamicHead
@@ -15,6 +35,8 @@
 	description="Shared UI components used across my personal projects"
 	manifest="/site.webmanifest"
 />
+
+<TickRail items={sections} />
 
 <main>
 	<div class="title">
@@ -35,7 +57,7 @@
 		<span class="install-cmd">npm install -D @gleich/ui</span>
 	</p>
 
-	<section>
+	<section id="colors">
 		<h2>Colors</h2>
 
 		<div class="colors">
@@ -61,22 +83,22 @@
 		</div>
 	</section>
 
-	<section>
+	<section id="link">
 		<h2>&lt;a/&gt;</h2>
 		<a href="https://mattglei.ch" target="_blank">mattglei.ch</a>
 	</section>
 
-	<section>
+	<section id="button">
 		<h2>&lt;button/&gt;</h2>
 		<button class="button-demo">Demo</button>
 	</section>
 
-	<section>
+	<section id="error">
 		<h2>&lt;Error/&gt;</h2>
 		<Error msg="Error demo" />
 	</section>
 
-	<section>
+	<section id="image">
 		<h2>&lt;Image/&gt;</h2>
 		<p>
 			Allows for a blur hash to be provided and swapped out once the image has loaded in. Similar to
@@ -90,7 +112,7 @@
 		/>
 	</section>
 
-	<section>
+	<section id="layout">
 		<h2>&lt;Layout/&gt;</h2>
 		<p>
 			Aligns the content to the middle, makes the width max out at 1040px, and adds padding in all
@@ -98,35 +120,43 @@
 		</p>
 	</section>
 
-	<section>
+	<section id="scrolling">
 		<h2>&lt;Scrolling/&gt;</h2>
 		<div class="scrolling-demo">
 			<Scrolling>This text scrolls when the text element overflows</Scrolling>
 		</div>
 	</section>
 
-	<section>
+	<section id="card">
 		<h2>&lt;Card/&gt;</h2>
 		<Card>
 			<p>Card</p>
 		</Card>
 	</section>
 
-	<section>
+	<section id="copyright">
 		<h2>&lt;Copyright/&gt;</h2>
 		<Copyright repo="gleich/ui" />
 	</section>
 
-	<section>
+	<section id="logo">
 		<h2>&lt;Logo/&gt;</h2>
 		<div class="logo-demo">
 			<Logo />
 		</div>
 	</section>
 
-	<section>
+	<section id="nav-logo">
 		<h2>&lt;NavLogo/&gt;</h2>
 		<NavLogo />
+	</section>
+
+	<section id="tick-rail">
+		<h2>&lt;TickRail/&gt;</h2>
+		<p>
+			Table of contents fixed to the left side of the page. The current tick follows the scroll, and
+			hovering a tick previews its section. Hidden on viewports under 1140px wide.
+		</p>
 	</section>
 </main>
 
@@ -153,6 +183,7 @@
 		border: 1px solid var(--button-border);
 		padding: 10px;
 		margin: 20px 0;
+		scroll-margin-top: 20px;
 		box-shadow: var(--card-shadow);
 		border-radius: var(--border-radius);
 		background-color: var(--background);

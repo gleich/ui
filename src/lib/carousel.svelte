@@ -222,7 +222,7 @@
 		display: flex;
 		overflow-x: auto;
 		/* room for the shadows of the items, which the track would otherwise clip */
-		padding-bottom: 10px;
+		padding: 0 10px 10px 0;
 		margin-bottom: -10px;
 		scroll-behavior: smooth;
 		scroll-snap-type: x mandatory;

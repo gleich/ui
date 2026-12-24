@@ -37,9 +37,10 @@
 	let scrubbing = false;
 
 	function measure() {
+		const start = parseFloat(getComputedStyle(track).scrollPaddingLeft);
 		const end = track.scrollWidth - track.clientWidth;
 		stops = Array.from(track.children, (item) =>
-			Math.min((item as HTMLElement).offsetLeft, end)
+			Math.min((item as HTMLElement).offsetLeft - start, end)
 		).filter((stop, i, all) => i === 0 || stop - all[i - 1] > 1);
 		scrollLeft = track.scrollLeft;
 	}
@@ -254,7 +255,8 @@
 		display: flex;
 		overflow-x: auto;
 		/* room for the shadows of the items, which the track would otherwise clip */
-		padding: 0 10px 10px 0;
+		padding: 0 10px 10px;
+		scroll-padding-left: 10px;
 		margin-bottom: -10px;
 		scroll-behavior: smooth;
 		scroll-snap-type: x mandatory;

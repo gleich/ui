@@ -37,7 +37,7 @@
 		border-left: 0;
 		padding: 2px 15px 3px;
 		border-bottom-right-radius: var(--border-radius);
-		box-shadow: 0px 1px 2px var(--box-shadow-color);
+		box-shadow: var(--section-name-shadow);
 	}
 
 	.children {

@@ -48,7 +48,7 @@
 
 	<!-- theme -->
 	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f4f4" />
-	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#222325" />
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#19191b" />
 	{#if manifest}
 		<link rel="manifest" href={manifest} />
 	{/if}

@@ -55,22 +55,9 @@
 
 	<!-- icons -->
 	<link rel="apple-touch-icon" href={`${iconRoot}/apple-touch-icon.png`} sizes="180x180" />
-	<link
-		rel="icon"
-		type="image/png"
-		sizes="192x192"
-		href={`${iconRoot}/android-chrome-192x192.png`}
-	/>
-	<link
-		rel="icon"
-		type="image/png"
-		sizes="512x512"
-		href={`${iconRoot}/android-chrome-512x512.png`}
-	/>
-	<link rel="icon" type="image/png" sizes="32x32" href={`${iconRoot}/favicon-32x32.png`} />
-	<link rel="icon" type="image/png" sizes="16x16" href={`${iconRoot}/favicon-16x16.png`} />
+	<link rel="icon" href={`${iconRoot}/favicon.ico`} sizes="32x32" />
+	<link rel="icon" type="image/svg+xml" href={`${iconRoot}/favicon.svg`} sizes="any" />
 	<link rel="mask-icon" href={`${iconRoot}/safari-pinned-tab.svg`} color="#292b2d" />
-	<link rel="icon" href={`${iconRoot}/favicon.ico`} />
 
 	<!-- opengraph -->
 	<meta property="og:title" content={title} />

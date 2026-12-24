@@ -37,8 +37,8 @@
 	--foreground: white;
 	--actual-background: rgb(21, 25, 27);
 	/* the actual color of the background once the textured background is applied */
-	--actual-background-color: rgb(25, 25, 27);
-	--background: rgb(33, 33, 36);
+	--actual-background-color: rgb(34, 35, 40);
+	--background: rgb(41, 43, 48);
 	--static-opacity: 0.03;
 	--border: rgb(62, 62, 66);
 	--section-name-background-color: #353539;

@@ -1,6 +1,6 @@
 {
 	"name": "@gleich/ui",
-	"version": "2.4.1",
+	"version": "2.5.0",
 	"license": "MIT",
 	"packageManager": "pnpm@11.8.0",
 	"scripts": {

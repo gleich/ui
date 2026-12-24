@@ -5,7 +5,6 @@ import DynamicHead, { type OpenGraphImage } from './dynamic-head.svelte';
 import Error from './error.svelte';
 import Image from './image.svelte';
 import Layout from './layout.svelte';
-import Link from './link.svelte';
 import Logo from './logo.svelte';
 import NavLogo from './nav-logo.svelte';
 import Scrolling from './scrolling.svelte';
@@ -21,7 +20,6 @@ export {
 	Error,
 	Image,
 	Layout,
-	Link,
 	Logo,
 	NavLogo,
 	Scrolling,

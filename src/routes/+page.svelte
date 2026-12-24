@@ -5,7 +5,6 @@
 	import DynamicHead from '$lib/dynamic-head.svelte';
 	import Error from '$lib/error.svelte';
 	import Image from '$lib/image.svelte';
-	import Link from '$lib/link.svelte';
 	import Logo from '$lib/logo.svelte';
 	import NavLogo from '$lib/nav-logo.svelte';
 	import Scrolling from '$lib/scrolling.svelte';
@@ -36,7 +35,7 @@
 
 	const sections = [
 		{ id: 'colors', label: 'Colors', description: 'Color variables for light and dark mode' },
-		{ id: 'link', label: '<Link/>', description: 'Opens in a new tab when it is external' },
+		{ id: 'link', label: '<a/>', description: 'Default link styling' },
 		{ id: 'button', label: '<button/>', description: 'Default button styling' },
 		{ id: 'error', label: '<Error/>', description: 'Error message' },
 		{ id: 'image', label: '<Image/>', description: 'Image with a blur hash placeholder' },
@@ -93,8 +92,8 @@
 	</div>
 
 	<p class="description">
-		Shared <Link href="https://svelte.dev">Svelte</Link> components used across a number of my personal
-		projects.
+		Shared <a href="https://svelte.dev" target="_blank">Svelte</a> components used across a number of
+		my personal projects.
 	</p>
 
 	<p class="install">
@@ -116,10 +115,8 @@
 			</div>
 		</Section>
 
-		<Section id="link" name="<Link/>">
-			<p>External links open in a new tab.</p>
-			<p>External: <Link href="https://mattglei.ch">mattglei.ch</Link></p>
-			<p>Internal: <Link href="#colors">Colors</Link></p>
+		<Section id="link" name="<a/>">
+			<a href="https://mattglei.ch" target="_blank">mattglei.ch</a>
 			<Code name="link" />
 		</Section>
 

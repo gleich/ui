@@ -39,7 +39,7 @@ New color variables are also shown on the demo page through the `colors` array, 
 
 ## Styling
 
-`src/lib/styles.css` is exported as `@gleich/ui/styles.css` and is required by the components, since their scoped styles reference its CSS variables. It also styles bare elements globally, which is why there is a `button` demo but no Button component. Changes to it affect every consuming project.
+`src/lib/styles.css` is exported as `@gleich/ui/styles.css` and is required by the components, since their scoped styles reference its CSS variables. It also styles bare elements globally, which is why there are `a` and `button` demos but no Link or Button components. Changes to it affect every consuming project.
 
 - Dark is the default theme. Light mode is a `prefers-color-scheme: light` override of the same variables, so check both when changing a color.
 - `static/styles.css` is a symlink to `src/lib/styles.css` so the demo site serves it at `/styles.css`. Do not replace it with a copy.
@@ -54,5 +54,5 @@ These have to be changed together:
 
 ## Consumer constraints
 
-- `DynamicHead` and `Link` import `$app/state`, so the package only works inside SvelteKit apps.
+- `DynamicHead` imports `$app/state`, so the package only works inside SvelteKit apps.
 - `DynamicHead` loads icons and the default opengraph image from `https://mattglei.ch` unless `iconRoot` and `opengraphImage` are passed.

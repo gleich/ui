@@ -15,10 +15,10 @@
 		aspectRatio?: string;
 	} = $props();
 
-	let img: HTMLElement;
+	let img: HTMLElement | null = null;
 
 	function removeBackground() {
-		if (img.style.backgroundImage && placeholder) {
+		if (img?.style.backgroundImage && placeholder) {
 			img.style.backgroundImage = 'none';
 		}
 	}

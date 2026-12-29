@@ -89,7 +89,11 @@
 			sizes.disconnect();
 			for (const element of [track, ...track.children]) sizes.observe(element);
 		};
-		const items = new MutationObserver(observeSizes);
+		const items = new MutationObserver(() => {
+			// snapping follows the item that was first, which would hide any items added before it
+			if ((target ?? scrollLeft) < 1) track.scrollTo({ left: 0, behavior: 'instant' });
+			observeSizes();
+		});
 
 		observeSizes();
 		items.observe(track, { childList: true });
